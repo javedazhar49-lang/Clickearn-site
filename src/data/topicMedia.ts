@@ -1,0 +1,493 @@
+export interface VideoChapter {
+  title: string;
+  caption: string;
+  metricLabel: string;
+  metricValue: string;
+  visualType: 'bars' | 'curve' | 'split' | 'gauge';
+}
+
+export interface TopicMediaItem {
+  categorySlug: string;
+  topicName: string;
+  imageUrl: string;
+  imageAlt: string;
+  videoTitle: string;
+  durationLabel: string;
+  durationSeconds: number;
+  chapters: VideoChapter[];
+}
+
+export const TOPIC_MEDIA: Record<string, TopicMediaItem> = {
+  'personal-finance': {
+    categorySlug: 'personal-finance',
+    topicName: 'Personal Finance',
+    imageUrl: '/src/assets/images/banner_blueprint_closing_1797069325464.jpg',
+    imageAlt: 'Financial ledger, grid blueprint, and brass divider for personal finance planning',
+    videoTitle: 'The 50/30/20 Cashflow & Emergency Reserve Blueprint',
+    durationLabel: '01:00',
+    durationSeconds: 60,
+    chapters: [
+      {
+        title: '01. Essential Expenses Baseline',
+        caption: 'Map fixed housing, food, utilities, and minimum debt obligations to ~50% of net pay.',
+        metricLabel: 'Needs Target',
+        metricValue: '50% Net Pay',
+        visualType: 'bars',
+      },
+      {
+        title: '02. Flexible Lifestyle Allocation',
+        caption: 'Cap discretionary dining, travel, and subscriptions near 30% so savings stay automated.',
+        metricLabel: 'Wants Guideline',
+        metricValue: '30% Net Pay',
+        visualType: 'split',
+      },
+      {
+        title: '03. Build 3–6 Month Liquidity',
+        caption: 'Direct the 20% savings slice first toward an insured 3-to-6 month emergency reserve.',
+        metricLabel: 'Reserve Goal',
+        metricValue: '3–6 Months',
+        visualType: 'gauge',
+      },
+      {
+        title: '04. Sweep Surplus to Compounders',
+        caption: 'Once emergency cash is full, redirect monthly savings into retirement and index accounts.',
+        metricLabel: 'Long-Term Savings',
+        metricValue: '20%+ Automated',
+        visualType: 'curve',
+      },
+    ],
+  },
+  banking: {
+    categorySlug: 'banking',
+    topicName: 'Banking & Savings',
+    imageUrl: '/src/assets/images/clickearn_banking_savings_1797069829517.jpg',
+    imageAlt: 'Modern banking and savings desk with notebook and financial dashboard',
+    videoTitle: 'How High-Yield Savings & Deposit Insurance Work',
+    durationLabel: '01:00',
+    durationSeconds: 60,
+    chapters: [
+      {
+        title: '01. Checking vs. High-Yield Reserves',
+        caption: 'Keep 1–2 months of bills in checking and sweep surplus cash to high-yield savings.',
+        metricLabel: 'Operating Buffer',
+        metricValue: '1–2 Mo Bills',
+        visualType: 'split',
+      },
+      {
+        title: '02. Understanding APY vs. Base Rate',
+        caption: 'Annual Percentage Yield reflects monthly or daily compounding over a full 12-month year.',
+        metricLabel: 'Compounding',
+        metricValue: 'Monthly / Daily',
+        visualType: 'curve',
+      },
+      {
+        title: '03. Verify Statutory Deposit Limits',
+        caption: 'Confirm FDIC ($250k US), FSCS (£85k UK), CDIC (CA$100k CA), or FCS (A$250k AU) coverage.',
+        metricLabel: 'Deposit Safety',
+        metricValue: 'Insured Cap',
+        visualType: 'gauge',
+      },
+      {
+        title: '04. Audit Bank Fees Quarterly',
+        caption: 'Eliminate monthly maintenance charges, out-of-network ATM fees, and FX spread markups.',
+        metricLabel: 'Target Fee Drag',
+        metricValue: '$0 / Month',
+        visualType: 'bars',
+      },
+    ],
+  },
+  loans: {
+    categorySlug: 'loans',
+    topicName: 'Loans',
+    imageUrl: '/src/assets/images/topic_loans_financing_1797070368894.jpg',
+    imageAlt: 'University campus and electric sedan illustrating student and auto loan financing',
+    videoTitle: 'Loan APR, Origination Fees & Total Repayment Math',
+    durationLabel: '01:00',
+    durationSeconds: 60,
+    chapters: [
+      {
+        title: '01. Interest Rate vs. True APR',
+        caption: 'APR folds upfront origination fees into the annualized cost so competing offers compare fairly.',
+        metricLabel: 'Comparison Key',
+        metricValue: 'Total APR %',
+        visualType: 'bars',
+      },
+      {
+        title: '02. Term Length Trade-Off',
+        caption: 'Extending a 36-month loan to 72 months lowers monthly bills but sharply raises lifetime interest.',
+        metricLabel: 'Term Effect',
+        metricValue: 'Shorter = Less Interest',
+        visualType: 'split',
+      },
+      {
+        title: '03. Amortization Curve Explained',
+        caption: 'Early payments pay mostly interest; each principal payment lowers next month’s interest charge.',
+        metricLabel: 'Principal Shift',
+        metricValue: 'Front-Loaded Interest',
+        visualType: 'curve',
+      },
+      {
+        title: '04. Prepayment Penalty Check',
+        caption: 'Before making extra principal payments, verify zero early-exit fees in your loan promissory note.',
+        metricLabel: 'Extra Principal',
+        metricValue: 'Verify Zero Penalty',
+        visualType: 'gauge',
+      },
+    ],
+  },
+  mortgages: {
+    categorySlug: 'mortgages',
+    topicName: 'Mortgages',
+    imageUrl: '/src/assets/images/clickearn_mortgages_home_1797069830813.jpg',
+    imageAlt: 'Modern limestone and timber residence at golden hour representing home financing',
+    videoTitle: 'Mortgage Down Payments, LTV Ratios & Offset Strategies',
+    durationLabel: '01:00',
+    durationSeconds: 60,
+    chapters: [
+      {
+        title: '01. Loan-to-Value (LTV) Thresholds',
+        caption: 'A 20% down payment (80% LTV) commonly removes private mortgage insurance costs.',
+        metricLabel: 'Target LTV',
+        metricValue: '≤ 80% LTV',
+        visualType: 'gauge',
+      },
+      {
+        title: '02. Fixed vs. Variable Structures',
+        caption: 'Fixed terms lock payment certainty; variable or offset loans tie interest to central bank rates.',
+        metricLabel: 'Rate Structure',
+        metricValue: 'Fixed vs. Variable',
+        visualType: 'split',
+      },
+      {
+        title: '03. True Housing Ownership Cost',
+        caption: 'Budget beyond P&I to include property taxes, homeowners insurance, and 1% annual maintenance.',
+        metricLabel: 'Maintenance Rule',
+        metricValue: '~1% Home Value/Yr',
+        visualType: 'bars',
+      },
+      {
+        title: '04. Extra Annual Payment Impact',
+        caption: 'Adding one extra principal payment yearly can trim several years off a 30-year amortization.',
+        metricLabel: 'Payoff Horizon',
+        metricValue: 'Years Shaved Off',
+        visualType: 'curve',
+      },
+    ],
+  },
+  'credit-cards': {
+    categorySlug: 'credit-cards',
+    topicName: 'Credit Cards',
+    imageUrl: '/src/assets/images/topic_credit_cards_1797070367527.jpg',
+    imageAlt: 'Matte navy and brushed gold credit cards on warm travertine stone surface',
+    videoTitle: 'Credit Utilization, Grace Periods & Escaping Revolving APR',
+    durationLabel: '01:00',
+    durationSeconds: 60,
+    chapters: [
+      {
+        title: '01. Statement Balance vs. Minimum Due',
+        caption: 'Paying the full statement balance on time preserves your interest-free grace period.',
+        metricLabel: 'Interest Charged',
+        metricValue: '$0 With Full Pay',
+        visualType: 'gauge',
+      },
+      {
+        title: '02. Why Utilization Drives Credit Scores',
+        caption: 'Keeping reported statement balances under 10%–30% of credit limits supports stronger scores.',
+        metricLabel: 'Utilization Target',
+        metricValue: '< 10% – 30%',
+        visualType: 'bars',
+      },
+      {
+        title: '03. The Minimum Payment Compounding Trap',
+        caption: 'Carrying balances at 20%+ APR causes compounding interest to erase any cashback rewards.',
+        metricLabel: 'Rewards Net Value',
+        metricValue: 'Pay Full Monthly',
+        visualType: 'curve',
+      },
+      {
+        title: '04. Accelerated Paydown Sequencing',
+        caption: 'Direct fixed monthly overpayments at the highest-APR balance first (Avalanche method).',
+        metricLabel: 'Avalanche Priority',
+        metricValue: 'Highest APR First',
+        visualType: 'split',
+      },
+    ],
+  },
+  insurance: {
+    categorySlug: 'insurance',
+    topicName: 'Insurance',
+    imageUrl: '/src/assets/images/topic_insurance_family_1797070368447.jpg',
+    imageAlt: 'Family reviewing household insurance policies and long-term protection binders',
+    videoTitle: 'Risk Transfer: Term Life, Health & Deductible Optimization',
+    durationLabel: '01:00',
+    durationSeconds: 60,
+    chapters: [
+      {
+        title: '01. Insure Catastrophic Tail Risks',
+        caption: 'Focus premiums on events you cannot self-fund: premature death, disability, health, and liability.',
+        metricLabel: 'Core Principle',
+        metricValue: 'Catastrophic Protection',
+        visualType: 'split',
+      },
+      {
+        title: '02. Pure Term Life Coverage Sizing',
+        caption: 'Match a 10-to-30 year level term policy to dependents’ income-replacement horizon.',
+        metricLabel: 'Term Duration',
+        metricValue: '10–30 Years',
+        visualType: 'bars',
+      },
+      {
+        title: '03. Deductibles & Emergency Reserves',
+        caption: 'Higher deductibles lower recurring premiums when backed by a funded emergency account.',
+        metricLabel: 'Premium Efficiency',
+        metricValue: 'Match Reserve',
+        visualType: 'gauge',
+      },
+      {
+        title: '04. Annual Coverage Audit',
+        caption: 'Review beneficiaries, replacement-cost home limits, and umbrella liability after life milestones.',
+        metricLabel: 'Review Cadence',
+        metricValue: 'Every 12 Months',
+        visualType: 'curve',
+      },
+    ],
+  },
+  investing: {
+    categorySlug: 'investing',
+    topicName: 'Investing',
+    imageUrl: '/src/assets/images/clickearn_investing_markets_1797069830019.jpg',
+    imageAlt: 'International financial district glass towers reflecting morning sunlight',
+    videoTitle: 'Asset Allocation, Index ETFs & Multi-Decade Compounding',
+    durationLabel: '01:00',
+    durationSeconds: 60,
+    chapters: [
+      {
+        title: '01. Diversification Across Asset Classes',
+        caption: 'Blend global equities for growth with sovereign bonds and cash for drawdown stability.',
+        metricLabel: 'Risk Control',
+        metricValue: 'Equities + Bonds',
+        visualType: 'split',
+      },
+      {
+        title: '02. Expense Ratio Drag Over 25 Years',
+        caption: 'Keeping fund fees near 0.03%–0.15% preserves thousands in compounded returns.',
+        metricLabel: 'Fee Discipline',
+        metricValue: 'Low-Cost Index',
+        visualType: 'bars',
+      },
+      {
+        title: '03. Dollar-Cost Averaging Discipline',
+        caption: 'Automated monthly purchases buy more shares during dips and remove market-timing stress.',
+        metricLabel: 'Contribution Habit',
+        metricValue: 'Automated Monthly',
+        visualType: 'curve',
+      },
+      {
+        title: '04. Annual Rebalancing',
+        caption: 'Restore target weights once a year to trim overweight assets without emotional guessing.',
+        metricLabel: 'Rebalance Rule',
+        metricValue: 'Annual Check',
+        visualType: 'gauge',
+      },
+    ],
+  },
+  stocks: {
+    categorySlug: 'stocks',
+    topicName: 'Stocks',
+    imageUrl: '/src/assets/images/banner_real_assets_1797069322943.jpg',
+    imageAlt: 'Contemporary glass and travertine corporate headquarters at twilight representing public equity markets',
+    videoTitle: 'Evaluating Free Cash Flow, Valuation & Dividend Safety',
+    durationLabel: '01:00',
+    durationSeconds: 60,
+    chapters: [
+      {
+        title: '01. Ownership of Real Business Cashflows',
+        caption: 'Stocks represent fractional ownership in corporate revenues, margins, and future cash generation.',
+        metricLabel: 'Core Driver',
+        metricValue: 'Free Cash Flow',
+        visualType: 'bars',
+      },
+      {
+        title: '02. Total Return vs. Yield Traps',
+        caption: 'Measure price appreciation plus dividends together—and inspect payout ratios below 60%–70%.',
+        metricLabel: 'Payout Safety',
+        metricValue: '< 65% FCF Payout',
+        visualType: 'gauge',
+      },
+      {
+        title: '03. Avoiding Concentration Risk',
+        caption: 'Cap single-company positions so unexpected earnings misses cannot derail household goals.',
+        metricLabel: 'Position Cap',
+        metricValue: 'Diversified Basket',
+        visualType: 'split',
+      },
+      {
+        title: '04. Long Holding Periods & Tax Deferral',
+        caption: 'Holding quality shares 12+ months accesses lower long-term capital gains brackets in most markets.',
+        metricLabel: 'Horizon',
+        metricValue: '5–10+ Years',
+        visualType: 'curve',
+      },
+    ],
+  },
+  crypto: {
+    categorySlug: 'crypto',
+    topicName: 'Cryptocurrency',
+    imageUrl: '/src/assets/images/topic_crypto_security_1797070367604.jpg',
+    imageAlt: 'Hardware security key and laptop on dark slate desk illustrating digital asset custody',
+    videoTitle: 'Blockchain Settlement, Self-Custody Security & Volatility Sizing',
+    durationLabel: '01:00',
+    durationSeconds: 60,
+    chapters: [
+      {
+        title: '01. No Sovereign Deposit Insurance',
+        caption: 'Digital assets are not backed by FDIC, FSCS, CDIC, or central banks; carry full price risk.',
+        metricLabel: 'Deposit Insurance',
+        metricValue: 'None (Self-Borne)',
+        visualType: 'gauge',
+      },
+      {
+        title: '02. Exchange vs. Hardware Cold Storage',
+        caption: 'Hardware wallets keep private signing keys offline, reducing exchange counterparty risk.',
+        metricLabel: 'Key Security',
+        metricValue: 'Offline Hardware',
+        visualType: 'split',
+      },
+      {
+        title: '03. Recovery Seed Phrase Protection',
+        caption: 'Store 12/24-word recovery phrases strictly offline; never type them into cloud notes or forms.',
+        metricLabel: 'Seed Rule',
+        metricValue: 'Zero Digital Copies',
+        visualType: 'bars',
+      },
+      {
+        title: '04. Drawdown Sizing Discipline',
+        caption: 'With historical 70%–85% drawdowns, size digital assets strictly within surplus risk capital.',
+        metricLabel: 'Risk Sizing',
+        metricValue: 'Small Risk Sleeve',
+        visualType: 'curve',
+      },
+    ],
+  },
+  'business-finance': {
+    categorySlug: 'business-finance',
+    topicName: 'Business Finance',
+    imageUrl: '/src/assets/images/banner_digital_studio_1797069323760.jpg',
+    imageAlt: 'Modern business operator workspace with oak desk and daylight',
+    videoTitle: '13-Week Cashflow Forecasting & Entity Tax Reserves',
+    durationLabel: '01:00',
+    durationSeconds: 60,
+    chapters: [
+      {
+        title: '01. Separate Business & Personal Ledgers',
+        caption: 'Dedicated operating checking and entity bookkeeping keep audit trails and margins clear.',
+        metricLabel: 'Entity Hygiene',
+        metricValue: 'Separate Accounts',
+        visualType: 'split',
+      },
+      {
+        title: '02. Track Gross vs. Net Operating Margin',
+        caption: 'Know unit contribution margin before scaling ad spend, payroll, or inventory purchases.',
+        metricLabel: 'Unit Economics',
+        metricValue: 'Contribution Margin',
+        visualType: 'bars',
+      },
+      {
+        title: '03. Rolling 13-Week Cash Runway',
+        caption: 'Forecast weekly receivables and fixed outflows to prevent working-capital crunches.',
+        metricLabel: 'Forecast Horizon',
+        metricValue: '13 Weeks Rolling',
+        visualType: 'curve',
+      },
+      {
+        title: '04. Automated Quarterly Tax Vault',
+        caption: 'Sweep 25%–30% of net operating profit into a separate high-yield tax reserve account.',
+        metricLabel: 'Tax Sweep',
+        metricValue: '25%–30% Profit',
+        visualType: 'gauge',
+      },
+    ],
+  },
+  'tax-planning': {
+    categorySlug: 'tax-planning',
+    topicName: 'Tax Planning',
+    imageUrl: '/src/assets/images/topic_tax_planning_1797070368859.jpg',
+    imageAlt: 'Organized tax planning folders, brass calculator, and ledger sheets on limestone desk',
+    videoTitle: 'Marginal vs. Effective Tax Rates & Asset Location Strategy',
+    durationLabel: '01:00',
+    durationSeconds: 60,
+    chapters: [
+      {
+        title: '01. Marginal Bracket Myth Busted',
+        caption: 'Progressive tax brackets only apply higher rates to dollars earned inside each upper tier.',
+        metricLabel: 'Key Distinction',
+        metricValue: 'Effective < Marginal',
+        visualType: 'bars',
+      },
+      {
+        title: '02. Tax-Deferred vs. Tax-Free Wrappers',
+        caption: 'Compare upfront deductions (401k/RRSP) against tax-free growth (Roth IRA/ISA/TFSA).',
+        metricLabel: 'Wrapper Choice',
+        metricValue: 'Pre-Tax vs. Roth/ISA',
+        visualType: 'split',
+      },
+      {
+        title: '03. Asset Location Optimization',
+        caption: 'Shelter high-interest or high-turnover assets inside tax-advantaged accounts where possible.',
+        metricLabel: 'Placement Rule',
+        metricValue: 'Match Tax Drag',
+        visualType: 'gauge',
+      },
+      {
+        title: '04. Long-Term Capital Gains Timing',
+        caption: 'Plan asset sales across tax-year boundaries and harvest realized losses responsibly.',
+        metricLabel: 'Tax Horizon',
+        metricValue: 'Annual Planning',
+        visualType: 'curve',
+      },
+    ],
+  },
+  retirement: {
+    categorySlug: 'retirement',
+    topicName: 'Retirement Planning',
+    imageUrl: '/src/assets/images/banner_treasury_bonds_1797069322681.jpg',
+    imageAlt: 'Classical institutional building representing long-term retirement and pension stewardship',
+    videoTitle: 'Workplace Pension Matching & Sustainable Withdrawal Sequencing',
+    durationLabel: '01:00',
+    durationSeconds: 60,
+    chapters: [
+      {
+        title: '01. Capture 100% Employer Matching',
+        caption: 'Workplace matching contributions (401k, UK Auto-Enrolment, Super) deliver immediate return.',
+        metricLabel: 'First Priority',
+        metricValue: 'Full Employer Match',
+        visualType: 'bars',
+      },
+      {
+        title: '02. Time Horizon Compounding Power',
+        caption: 'Starting 10 years earlier cuts the required monthly savings rate nearly in half.',
+        metricLabel: 'Compounding Edge',
+        metricValue: 'Start Early',
+        visualType: 'curve',
+      },
+      {
+        title: '03. Sequence-of-Returns Buffer',
+        caption: 'Build a 2-to-3 year bond/cash bridge entering retirement to avoid selling stocks in downturns.',
+        metricLabel: 'Bridge Reserve',
+        metricValue: '2–3 Yrs Fixed Income',
+        visualType: 'split',
+      },
+      {
+        title: '04. Sustainable Annual Drawdown',
+        caption: 'Stress-test 3.5%–4.0% initial withdrawal rules against inflation and longevity.',
+        metricLabel: 'Guideline Draw',
+        metricValue: '3.5%–4.0% / Yr',
+        visualType: 'gauge',
+      },
+    ],
+  },
+};
+
+export function getTopicMedia(slug: string): TopicMediaItem {
+  return TOPIC_MEDIA[slug] ?? TOPIC_MEDIA['personal-finance'];
+}

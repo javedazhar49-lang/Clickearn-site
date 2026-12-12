@@ -1,0 +1,123 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-heading: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-fintech-navy: #0B1F3A;
+  --color-fintech-emerald: #10B981;
+  --color-fintech-gold: #D4AF37;
+  --color-fintech-loss: #EF4444;
+  --color-fintech-bg: #F7F9FC;
+  --color-fintech-dark-bg: #0A0F1C;
+  --color-fintech-dark-card: #121A2B;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: var(--font-heading);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.fintech-card {
+  border-radius: 16px;
+  background-color: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 2px 12px -2px rgba(11, 31, 58, 0.05), 0 1px 3px rgba(11, 31, 58, 0.03);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease;
+}
+
+.fintech-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -6px rgba(11, 31, 58, 0.09), 0 2px 6px rgba(11, 31, 58, 0.04);
+}
+
+.dark .fintech-card {
+  background-color: #121A2B;
+  border-color: rgba(30, 41, 59, 0.95);
+  box-shadow: 0 4px 18px -2px rgba(0, 0, 0, 0.4);
+}
+
+.dark .fintech-card:hover {
+  border-color: rgba(16, 185, 129, 0.35);
+  box-shadow: 0 12px 28px -4px rgba(0, 0, 0, 0.55);
+}
+
+.fintech-card-hover:hover {
+  transform: translateY(-2px);
+}
+
+.hero-fintech-surface {
+  background-color: #04241B;
+  background-image:
+    radial-gradient(58% 74% at 78% 42%, rgba(16, 185, 129, 0.24) 0%, rgba(16, 185, 129, 0) 70%),
+    radial-gradient(45% 58% at 12% 18%, rgba(212, 175, 55, 0.13) 0%, rgba(212, 175, 55, 0) 68%),
+    radial-gradient(50% 60% at 32% 92%, rgba(5, 150, 105, 0.20) 0%, rgba(5, 150, 105, 0) 72%),
+    linear-gradient(135deg, #031D15 0%, #053325 48%, #04221A 100%);
+}
+
+.dark .hero-fintech-surface {
+  background-color: #031B14;
+  background-image:
+    radial-gradient(58% 74% at 78% 42%, rgba(16, 185, 129, 0.20) 0%, rgba(16, 185, 129, 0) 70%),
+    radial-gradient(45% 58% at 12% 18%, rgba(212, 175, 55, 0.10) 0%, rgba(212, 175, 55, 0) 68%),
+    linear-gradient(135deg, #021610 0%, #052C20 50%, #041B15 100%);
+}
+
+.hero-fintech-grid {
+  background-image:
+    linear-gradient(to right, rgba(167, 243, 208, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 243, 208, 0.07) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse 88% 78% at 52% 48%, black 35%, transparent 100%);
+}
+
+.dark .hero-fintech-grid {
+  background-image:
+    linear-gradient(to right, rgba(167, 243, 208, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 243, 208, 0.06) 1px, transparent 1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up {
+    animation: none;
+  }
+  .fintech-card:hover,
+  .fintech-card-hover:hover {
+    transform: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Meridian Finance",
+  "description": "Institutional-grade guide to personal wealth architecture, featuring all 18 verified earning sources, interactive yield modeling, and capital allocation playbooks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
