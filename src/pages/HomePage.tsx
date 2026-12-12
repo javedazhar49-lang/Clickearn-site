@@ -331,7 +331,7 @@ export function HomePage() {
         <ToolsWorkbench />
       </section>
 
-      {/* AdSense Placements (Cleanly Integrated Below Tools) */}
+      {/* Sponsored Ad Placements */}
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 py-4 space-y-4">
         <AdSlot placementKey="header_leaderboard" />
         <AdSlot placementKey="mobile_top" />
@@ -491,8 +491,9 @@ export function HomePage() {
         </div>
       </section>
 
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 py-4">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 py-4 flex flex-col items-center gap-4">
         <AdSlot placementKey="mobile_in_content" />
+        <AdSlot placementKey="sidebar_1" />
       </div>
 
       {/* Published Editorial Research & Guides */}
@@ -539,51 +540,58 @@ export function HomePage() {
           ))}
         </div>
 
-        {loadingArticles ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[1, 2, 3].map((i) => (
-              <div key={i} className="h-80 rounded-2xl bg-white dark:bg-[#121A2B] border border-slate-200 dark:border-slate-800 animate-pulse" />
-            ))}
-          </div>
-        ) : visibleArticles.length === 0 ? (
-          <div className="fintech-card p-10 text-center space-y-2">
-            <p className="text-sm font-semibold text-[#0F172A] dark:text-white">
-              No published guides matched this filter in {market} view.
-            </p>
-            <button
-              type="button"
-              onClick={() => setArticleTopicFilter('all')}
-              className="text-xs font-semibold text-[#10B981] underline cursor-pointer"
-            >
-              Show all available guides
-            </button>
-          </div>
-        ) : (
-          <>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {visibleArticles.map((art) => (
-                <ArticleCard
-                  key={art.id}
-                  article={art}
-                  author={authorMap.get(art.authorId)}
-                />
-              ))}
-            </div>
-            {articleTopicFilter === 'all' && filteredArticles.length > 6 && (
-              <div className="mt-6 text-center">
+        <div className="flex flex-col lg:flex-row gap-6 items-start">
+          <div className="flex-1 min-w-0 w-full">
+            {loadingArticles ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                {[1, 2, 3].map((i) => (
+                  <div key={i} className="h-80 rounded-2xl bg-white dark:bg-[#121A2B] border border-slate-200 dark:border-slate-800 animate-pulse" />
+                ))}
+              </div>
+            ) : visibleArticles.length === 0 ? (
+              <div className="fintech-card p-10 text-center space-y-2">
+                <p className="text-sm font-semibold text-[#0F172A] dark:text-white">
+                  No published guides matched this filter in {market} view.
+                </p>
                 <button
                   type="button"
-                  onClick={() => setShowAllArticles((prev) => !prev)}
-                  className="px-5 py-2.5 text-xs font-semibold text-[#0B1F3A] dark:text-white bg-white dark:bg-[#121A2B] border border-slate-200 dark:border-slate-700 hover:border-[#10B981] rounded-xl cursor-pointer"
+                  onClick={() => setArticleTopicFilter('all')}
+                  className="text-xs font-semibold text-[#10B981] underline cursor-pointer"
                 >
-                  {showAllArticles
-                    ? 'Show Fewer Guides'
-                    : `Show All ${filteredArticles.length} Topic Guides`}
+                  Show all available guides
                 </button>
               </div>
+            ) : (
+              <>
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                  {visibleArticles.map((art) => (
+                    <ArticleCard
+                      key={art.id}
+                      article={art}
+                      author={authorMap.get(art.authorId)}
+                    />
+                  ))}
+                </div>
+                {articleTopicFilter === 'all' && filteredArticles.length > 6 && (
+                  <div className="mt-6 text-center">
+                    <button
+                      type="button"
+                      onClick={() => setShowAllArticles((prev) => !prev)}
+                      className="px-5 py-2.5 text-xs font-semibold text-[#0B1F3A] dark:text-white bg-white dark:bg-[#121A2B] border border-slate-200 dark:border-slate-700 hover:border-[#10B981] rounded-xl cursor-pointer"
+                    >
+                      {showAllArticles
+                        ? 'Show Fewer Guides'
+                        : `Show All ${filteredArticles.length} Topic Guides`}
+                    </button>
+                  </div>
+                )}
+              </>
             )}
-          </>
-        )}
+          </div>
+          <div className="hidden lg:block w-[190px] shrink-0 lg:sticky lg:top-28">
+            <AdSlot placementKey="sidebar_2" />
+          </div>
+        </div>
       </section>
 
       {/* 6 Financial Tips & 6-Item FAQ Accordion */}
